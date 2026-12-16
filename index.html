@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let's Speak English! · Aulas de inglês leves e para o mundo real</title>
+<meta name="description" content="Aulas de inglês personalizadas, leves e divertidas, focadas em comunicação real. Individual, em dupla ou em grupo.">
+<meta name="theme-color" content="#f6f1ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f6f1ea; --cream-2:#efe7dc; --paper:#fbf8f3;
+  --lilac:#9467c4; --lilac-d:#6e45a0; --lilac-2:#b799da; --lilac-3:#ebe1ea; --lilac-4:#d9c8ea;
+  --peach:#f3e2c6; --ink:#3a2a52; --ink-2:rgba(58,42,82,.72); --ink-3:rgba(58,42,82,.5);
+  --f-title:"Playfair Display",Georgia,serif; --f-body:"DM Sans",system-ui,sans-serif; --f-hand:"Caveat",cursive;
+  --pad:clamp(20px,5vw,72px); --max:1200px; --r:28px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--cream);-webkit-text-size-adjust:100%;overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;color:var(--ink);font:400 17px/1.6 var(--f-body);background:var(--cream);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+::selection{background:var(--lilac);color:#fff}
+:focus-visible{outline:2.5px solid var(--lilac);outline-offset:3px;border-radius:10px}
+
+/* papel: granulado leve + manchas lilás que respiram */
+.paper{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.paper::before{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(rgba(58,42,82,.06) 1px,transparent 1.2px);background-size:5px 5px}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+.blob--a{width:46vw;height:46vw;left:-12vw;top:-10vw;background:#e7d8f3}
+.blob--b{width:40vw;height:40vw;right:-10vw;top:30vh;background:#f5e3cc}
+.blob--c{width:36vw;height:36vw;left:30vw;bottom:-18vw;background:#e9dcf2}
+
+/* topo */
+.top{position:fixed;z-index:30;left:0;right:0;top:0;padding:16px var(--pad);transition:padding .4s}
+.top__in{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:22px;padding:10px 12px 10px 22px;border-radius:999px;border:1px solid transparent;transition:background .4s,border-color .4s,box-shadow .4s,backdrop-filter .4s}
+.top.is-solid .top__in{background:rgba(251,248,243,.78);border-color:rgba(148,103,196,.18);box-shadow:0 14px 40px -24px rgba(58,42,82,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand{font:800 20px/1 var(--f-title);color:var(--lilac);letter-spacing:-.01em;white-space:nowrap}
+.brand i{font-style:normal;display:inline-block;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.brand:hover i{transform:rotate(-14deg) scale(1.2)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{font-weight:500;font-size:15px;color:var(--ink-2);padding:9px 14px;border-radius:999px;transition:background .3s,color .3s}
+.nav a:hover{color:var(--ink);background:var(--lilac-3)}
+.nav a.is-on{color:var(--lilac-d);background:var(--lilac-3)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;border:0;cursor:pointer;font:700 16px/1 var(--f-body);transition:background .3s,box-shadow .3s,color .3s;will-change:transform;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn--main{color:#fff;background:var(--lilac);box-shadow:0 14px 30px -14px rgba(110,69,160,.75),inset 0 -3px 0 rgba(0,0,0,.12)}
+.btn--main:hover{background:var(--lilac-d)}
+.btn--soft{color:var(--lilac-d);background:var(--lilac-3);box-shadow:inset 0 0 0 1.5px rgba(148,103,196,.25)}
+.btn--soft:hover{background:var(--lilac-4)}
+.btn--sm{height:44px;padding:0 20px;font-size:14.5px}
+
+/* telas */
+main{position:relative;z-index:2}
+.sec{position:relative;overflow-x:clip;padding:clamp(96px,13vh,150px) var(--pad);min-height:100vh;min-height:100svh;display:flex;align-items:center}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;position:relative}
+.pill{display:inline-block;background:var(--lilac-3);border-radius:var(--r);padding:.12em .45em .18em;box-shadow:0 1px 0 rgba(255,255,255,.7) inset}
+.h2{font:800 clamp(46px,7vw,96px)/.95 var(--f-title);color:var(--lilac);letter-spacing:-.02em}
+.kicker{font:700 13px/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--lilac)}
+.hand{font:600 clamp(24px,2.4vw,30px)/1.05 var(--f-hand);color:var(--lilac-d)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);max-width:560px}
+
+/* recortes de gato */
+.cut{position:absolute;height:auto;pointer-events:none;will-change:transform;filter:drop-shadow(0 18px 24px rgba(58,42,82,.16))}
+
+/* doodles */
+.doodle{position:absolute;color:var(--lilac);pointer-events:none}
+.doodle svg{width:100%;height:auto;overflow:visible}
+
+/* 1. herói */
+.hero{text-align:center;justify-content:center;padding-bottom:0;overflow:hidden}
+.hero .wrap{display:flex;flex-direction:column;align-items:center;padding-bottom:min(30vh,280px);z-index:2}
+.hero__hello{font:800 clamp(34px,5vw,64px)/1 var(--f-title);color:var(--lilac);letter-spacing:-.01em}
+.hero__box{margin-top:18px;background:var(--lilac-3);border-radius:clamp(22px,3vw,36px);padding:clamp(14px,2.4vw,30px) clamp(24px,5vw,70px) clamp(18px,2.8vw,34px)}
+.h1{font:900 clamp(60px,10.5vw,150px)/.9 var(--f-title);color:var(--lilac);letter-spacing:-.025em}
+.h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .06em}
+.h1 .w>span{display:inline-block}
+.hero .lead{margin:28px auto 0;text-align:center}
+.hero__cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:32px}
+.hero__cat{left:50%;bottom:-40px;width:min(240px,44vw);margin-left:calc(min(240px,44vw) / -2)}
+
+/* faixa que corre */
+.band{position:relative;z-index:2;background:var(--lilac);color:#fff;overflow:hidden;padding:20px 0;transform:rotate(-1.6deg);margin:-10px -2vw 0;box-shadow:0 20px 40px -24px rgba(110,69,160,.7)}
+.band__row{display:flex;width:max-content;will-change:transform}
+.band__row span{font:800 clamp(26px,3.4vw,44px)/1 var(--f-title);padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.band__row span::after{content:"✦";font-size:.6em;color:var(--peach)}
+
+/* 2. about me */
+.me{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.list{margin-top:34px;display:grid;gap:14px}
+.list li{display:flex;gap:16px;align-items:flex-start;font:700 clamp(20px,2.1vw,28px)/1.2 var(--f-title);color:var(--lilac-d)}
+.list li b{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--lilac-3);color:var(--lilac);font:800 15px/1 var(--f-body);margin-top:-2px}
+.goal{position:relative;z-index:2;background:var(--peach);border-radius:36px;padding:30px 34px;max-width:420px;margin-left:auto;box-shadow:0 22px 40px -30px rgba(58,42,82,.5)}
+.goal::after{content:"";position:absolute;left:46px;bottom:-16px;border:16px solid transparent;border-top-color:var(--peach);border-bottom:0}
+.goal p{font:800 clamp(22px,2.2vw,28px)/1.18 var(--f-title);color:var(--lilac)}
+.goal .hand{display:block;margin-bottom:6px}
+.me__right{position:relative;min-height:560px}
+.me__cat{right:-4%;bottom:-40px;width:min(440px,90%)}
+
+/* 3. about you */
+.you__head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.you__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px}
+.qcard{background:var(--paper);border:1px solid rgba(148,103,196,.18);border-radius:26px;padding:26px 26px 24px;box-shadow:0 24px 50px -40px rgba(58,42,82,.55)}
+.qcard h3{font:800 clamp(22px,2vw,27px)/1.1 var(--f-title);color:var(--lilac-d);display:flex;align-items:center;gap:12px}
+.qcard h3 b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lilac);color:#fff;font:700 14px/1 var(--f-body)}
+.qcard p{color:var(--ink-3);font-size:14.5px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:0;cursor:pointer;padding:10px 16px;border-radius:999px;background:var(--lilac-3);color:var(--ink);font-weight:500;font-size:15px;transition:background .25s,color .25s,box-shadow .25s}
+.chip:hover{background:var(--lilac-4)}
+.chip[aria-pressed="true"]{background:var(--lilac);color:#fff;box-shadow:0 8px 18px -10px rgba(110,69,160,.9)}
+.field{width:100%;margin-top:16px;border:1.5px solid rgba(148,103,196,.25);background:#fff;border-radius:16px;padding:13px 16px;font:400 15.5px/1.4 var(--f-body);color:var(--ink);resize:none;transition:border-color .3s,box-shadow .3s}
+.field:focus{outline:0;border-color:var(--lilac);box-shadow:0 0 0 4px rgba(148,103,196,.15)}
+.you__send{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--lilac-3);border-radius:26px;padding:22px 22px 22px 30px}
+.you__send p{font:700 clamp(20px,2vw,26px)/1.2 var(--f-title);color:var(--lilac)}
+
+/* 4. habilidades */
+.skills{text-align:center}
+.skills .kicker{display:block;margin-bottom:18px}
+.toggle{display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:var(--paper);border:1px solid rgba(148,103,196,.2);margin-top:30px;position:relative}
+.toggle button{position:relative;z-index:1;border:0;background:transparent;cursor:pointer;padding:11px 22px;border-radius:999px;font-weight:600;font-size:15px;color:var(--ink-2);transition:color .3s}
+.toggle button[aria-pressed="true"]{color:#fff}
+.toggle__thumb{position:absolute;z-index:0;top:6px;bottom:6px;left:6px;border-radius:999px;background:var(--lilac);transition:transform .55s cubic-bezier(.5,1.5,.5,1),width .55s cubic-bezier(.5,1.5,.5,1)}
+.sk__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:36px auto 0;max-width:1000px}
+.sk{position:relative;background:var(--lilac-3);border-radius:30px;padding:clamp(30px,4vw,46px) 26px;transition:background .5s,box-shadow .5s,filter .5s;transform-style:preserve-3d}
+.sk h3{font:900 clamp(40px,5.4vw,72px)/1 var(--f-title);color:var(--lilac);letter-spacing:-.01em}
+.sk p{margin-top:12px;color:var(--ink-2);font-size:15.5px}
+.sk__tag{position:absolute;top:16px;right:18px;font:600 11px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--lilac);background:rgba(255,255,255,.7);padding:6px 10px;border-radius:999px}
+.sk.is-dim{filter:saturate(.3) opacity(.45)}
+.sk.is-lit{background:var(--peach);box-shadow:0 30px 50px -36px rgba(58,42,82,.6)}
+
+/* 5. como aprendemos */
+.learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.path{position:relative;margin-top:40px;padding-left:64px}
+.path__line{position:absolute;left:23px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--lilac-4);overflow:hidden}
+.path__line i{position:absolute;inset:0;background:var(--lilac);transform-origin:top;transform:scaleY(0)}
+.pstep{position:relative;padding:4px 0 34px}
+.pstep::before{content:attr(data-n);position:absolute;left:-64px;top:0;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:3px solid var(--lilac-4);color:var(--lilac);font:800 17px/1 var(--f-body);transition:background .4s,border-color .4s,color .4s}
+.pstep.is-on::before{background:var(--lilac);border-color:var(--lilac);color:#fff}
+.pstep h3{font:800 clamp(28px,3vw,40px)/1.05 var(--f-title);color:var(--lilac)}
+.pstep p{margin-top:6px;color:var(--ink-2);font-size:15.5px;max-width:420px}
+.classes{position:relative;background:var(--paper);border-radius:34px;padding:clamp(28px,3.4vw,44px);border:1px solid rgba(148,103,196,.18);box-shadow:0 30px 60px -46px rgba(58,42,82,.6)}
+.classes .pill{font:800 clamp(34px,3.6vw,50px)/1.05 var(--f-title);color:var(--lilac)}
+.classes ul{margin-top:24px;display:grid;gap:12px}
+.classes li{display:flex;align-items:center;gap:14px;font:700 clamp(19px,1.7vw,23px)/1.2 var(--f-title);color:var(--lilac-d)}
+.classes li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--lilac)}
+.notes{margin-top:28px;padding-top:22px;border-top:1.5px dashed rgba(148,103,196,.35)}
+.notes .hand{display:block;margin-bottom:10px}
+.notes li{font:400 15px/1.45 var(--f-body);color:var(--ink-2);display:flex;gap:10px}
+.notes li::before{content:"🐾";font-size:13px;width:auto;height:auto;background:none;margin-top:2px}
+.learn__cat{right:-30px;top:-120px;width:min(230px,40vw);transform:rotate(8deg)}
+
+/* 6. investimento */
+.inv{text-align:center}
+.inv .lead{margin:18px auto 0}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px;text-align:left}
+.plan{position:relative;background:var(--paper);border-radius:30px;padding:30px 28px 28px;border:1.5px solid rgba(148,103,196,.18);display:flex;flex-direction:column;box-shadow:0 30px 60px -48px rgba(58,42,82,.6);transition:border-color .4s,box-shadow .4s}
+.plan:hover{border-color:rgba(148,103,196,.45);box-shadow:0 36px 70px -44px rgba(58,42,82,.6)}
+.plan--main{background:linear-gradient(180deg,#fff,var(--lilac-3));border-color:var(--lilac-2)}
+.plan__badge{position:absolute;top:-13px;left:28px;background:var(--lilac);color:#fff;font:700 12px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.plan h3{font:900 34px/1 var(--f-title);color:var(--lilac)}
+.plan__who{margin-top:6px;color:var(--ink-3);font-size:14.5px}
+.price{margin-top:24px;display:flex;align-items:baseline;gap:6px;color:var(--lilac-d)}
+.price small{font:700 20px/1 var(--f-body)}
+.price strong{font:800 64px/1 var(--f-body);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.price__per{margin-top:6px;font-weight:600;font-size:14.5px;color:var(--lilac)}
+.plan__inc{margin-top:22px;padding-top:20px;border-top:1.5px dashed rgba(148,103,196,.3);display:grid;gap:9px;flex:1}
+.plan__inc li{display:flex;gap:10px;font-size:15px;color:var(--ink-2)}
+.plan__inc li::before{content:"♡";color:var(--lilac);font-weight:700}
+.plan .btn{margin-top:24px;width:100%}
+.inv__foot{margin-top:20px;font-size:13.5px;color:var(--ink-3)}
+.inv__cat{left:-40px;bottom:-60px;width:min(240px,34vw);transform:rotate(-8deg)}
+
+/* 7. final */
+.final{text-align:center;justify-content:center;overflow:hidden}
+.final .wrap{display:flex;flex-direction:column;align-items:center;padding-bottom:min(30vh,280px);z-index:2}
+.final__q{font:800 clamp(26px,3vw,40px)/1.15 var(--f-title);color:var(--lilac);max-width:760px}
+.final .hero__box .h1{font-size:clamp(46px,7.6vw,110px)}
+.final .hero__cta{margin-top:34px}
+.final__cat{left:50%;bottom:-40px;width:min(240px,44vw);margin-left:calc(min(240px,44vw) / -2)}
+
+.foot{position:relative;z-index:2;background:var(--lilac);color:#fff;padding:30px var(--pad)}
+.foot__in{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:14.5px}
+.foot__in b{font:800 22px/1 var(--f-title)}
+
+.wa{position:fixed;z-index:25;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--lilac);color:#fff;box-shadow:0 16px 34px -12px rgba(110,69,160,.8);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.wa:hover{transform:scale(1.1) rotate(-8deg)}
+.wa svg{width:28px;height:28px}
+
+@media (max-width:980px){
+  .nav,.top .btn{display:none}
+  .me,.learn{grid-template-columns:1fr}
+  .me__right{min-height:420px}
+  .plans{grid-template-columns:1fr;max-width:460px;margin-left:auto;margin-right:auto}
+  .learn__cat{top:-90px;right:-10px}
+}
+@media (max-width:640px){
+  .sec{padding:96px 20px 80px}
+  .you__grid,.sk__grid{grid-template-columns:1fr}
+  .hero__cta .btn,.final .hero__cta .btn{width:100%}
+  .you__send{padding:22px}
+  .you__send .btn{width:100%}
+  .toggle button{padding:10px 14px;font-size:14px}
+  .inv__cat{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="paper" aria-hidden="true"><i class="blob blob--a"></i><i class="blob blob--b"></i><i class="blob blob--c"></i></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.6-2.64-1.62 0-1.87 1.26-1.87 2.56v4.92h-3.93v-11Z"/></symbol>
+  <symbol id="d-star" viewBox="0 0 40 40"><path fill="currentColor" d="M20 2c1.6 9.6 8.4 16.4 18 18-9.6 1.6-16.4 8.4-18 18-1.6-9.6-8.4-16.4-18-18C11.6 18.4 18.4 11.6 20 2Z"/></symbol>
+  <symbol id="d-heart" viewBox="0 0 40 36"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 33S3 23 3 12.3C3 6.8 7 3 11.8 3c3.6 0 6.4 2 8.2 5 1.8-3 4.6-5 8.2-5C33 3 37 6.8 37 12.3 37 23 20 33 20 33Z"/></symbol>
+  <symbol id="d-lines" viewBox="0 0 40 40"><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 30 16 22M20 34l2-12M30 28l-6-8"/></g></symbol>
+</svg>
+
+<header class="top" data-top>
+  <div class="top__in">
+    <a href="#inicio" class="brand">Let's Speak English<i>!</i></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#sobre-mim" data-nav="sobre-mim">Sobre mim</a>
+      <a href="#sobre-voce" data-nav="sobre-voce">Sobre você</a>
+      <a href="#habilidades" data-nav="habilidades">Habilidades</a>
+      <a href="#aulas" data-nav="aulas">Aulas</a>
+      <a href="#investimento" data-nav="investimento">Investimento</a>
+    </nav>
+    <a class="btn btn--main btn--sm" data-wa data-mag href="#">Quero começar</a>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Boas-vindas -->
+  <section class="sec hero" id="inicio" data-sec>
+    <span class="doodle" style="left:12%;top:24%;width:44px" data-float><svg><use href="#d-star"/></svg></span>
+    <span class="doodle" style="left:18%;top:33%;width:20px" data-float><svg><use href="#d-star"/></svg></span>
+    <span class="doodle" style="right:13%;top:22%;width:50px" data-float><svg><use href="#d-heart"/></svg></span>
+    <span class="doodle" style="right:20%;top:58%;width:30px" data-float><svg><use href="#d-star"/></svg></span>
+    <span class="doodle" style="left:16%;top:62%;width:42px" data-float><svg><use href="#d-heart"/></svg></span>
+    <div class="wrap">
+      <p class="hero__hello" data-in>Hello, dear!</p>
+      <div class="hero__box" data-box>
+        <h1 class="h1" data-split>Be very welcome!</h1>
+      </div>
+      <p class="lead" data-in>Aulas de inglês leves, divertidas e voltadas para o uso do inglês no mundo real.</p>
+      <div class="hero__cta" data-in>
+        <a class="btn btn--main" data-wa data-mag href="#"><svg><use href="#i-wa"/></svg>Quero começar</a>
+        <a class="btn btn--soft" data-mag href="#investimento">Ver valores</a>
+      </div>
+    </div>
+    <img class="cut hero__cat" data-cat-hero src="img/gato-feliz.webp" alt="" width="620" height="876">
+  </section>
+
+  <div class="band" aria-hidden="true"><div class="band__row" data-band>
+    <span>Speaking</span><span>Listening</span><span>Writing</span><span>Reading</span><span>Let's speak English!</span>
+    <span>Speaking</span><span>Listening</span><span>Writing</span><span>Reading</span><span>Let's speak English!</span>
+  </div></div>
+
+  <!-- 2. Sobre mim -->
+  <section class="sec" id="sobre-mim" data-sec>
+    <div class="wrap me">
+      <div>
+        <span class="hand" data-r style="display:block;margin-bottom:12px">Hi, I'm Geovanna!</span>
+        <h2 class="h2" data-r><span class="pill">About me</span></h2>
+        <ul class="list">
+          <li data-r><b>01</b>Licenciatura em Inglês</li>
+          <li data-r><b>02</b>Pós em Tradução de Inglês e Educação Infantil</li>
+          <li data-r><b>03</b>Aprendizado ativo de idiomas</li>
+          <li data-r><b>04</b>Experiência em educação bilíngue e metodologias ativas</li>
+        </ul>
+        <a class="btn btn--soft" data-r data-mag href="https://www.linkedin.com/in/geovanna-d-01a101222/" target="_blank" rel="noopener" style="margin-top:30px"><svg><use href="#i-in"/></svg>Ver meu LinkedIn</a>
+      </div>
+      <div class="me__right">
+        <div class="goal" data-r data-wobble>
+          <span class="hand">My goal is:</span>
+          <p>Fazer do processo algo leve, divertido e voltado para o uso do inglês no mundo real.</p>
+        </div>
+        <img class="cut me__cat" data-par="-90" src="img/gato-curioso.webp" alt="" width="900" height="886" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Sobre você -->
+  <section class="sec" id="sobre-voce" data-sec>
+    <div class="wrap">
+      <div class="you__head">
+        <h2 class="h2" data-r><span class="pill">About you</span></h2>
+        <p class="lead" data-r>Conte um pouco sobre você. Marque o que combina e a mensagem já sai pronta.</p>
+      </div>
+      <div class="you__grid">
+        <div class="qcard" data-r>
+          <h3><b>1</b>Experience with English</h3>
+          <p>Como está seu inglês hoje?</p>
+          <div class="chips" data-q="nivel" data-single>
+            <button class="chip" type="button" aria-pressed="false">Do zero</button>
+            <button class="chip" type="button" aria-pressed="false">Básico</button>
+            <button class="chip" type="button" aria-pressed="false">Intermediário</button>
+            <button class="chip" type="button" aria-pressed="false">Avançado</button>
+            <button class="chip" type="button" aria-pressed="false">Voltando a estudar</button>
+          </div>
+        </div>
+        <div class="qcard" data-r>
+          <h3><b>2</b>Your goals and difficulties</h3>
+          <p>Para que você quer o inglês? Pode marcar mais de um.</p>
+          <div class="chips" data-q="objetivos">
+            <button class="chip" type="button" aria-pressed="false">Conversação</button>
+            <button class="chip" type="button" aria-pressed="false">Trabalho</button>
+            <button class="chip" type="button" aria-pressed="false">Viagens</button>
+            <button class="chip" type="button" aria-pressed="false">Estudos e provas</button>
+            <button class="chip" type="button" aria-pressed="false">Perder a vergonha de falar</button>
+            <button class="chip" type="button" aria-pressed="false">Entender sem legenda</button>
+          </div>
+        </div>
+        <div class="qcard" data-r>
+          <h3><b>3</b>Hobbies and interests</h3>
+          <p>O que você gosta de fazer no tempo livre?</p>
+          <textarea class="field" rows="2" data-q="hobbies" placeholder="Ex.: futebol, cozinhar, games, viajar…"></textarea>
+        </div>
+        <div class="qcard" data-r>
+          <h3><b>4</b>Contents that you enjoy</h3>
+          <p>As aulas usam o que você já curte.</p>
+          <div class="chips" data-q="conteudos">
+            <button class="chip" type="button" aria-pressed="false">Séries e filmes</button>
+            <button class="chip" type="button" aria-pressed="false">Músicas</button>
+            <button class="chip" type="button" aria-pressed="false">Podcasts</button>
+            <button class="chip" type="button" aria-pressed="false">Livros</button>
+            <button class="chip" type="button" aria-pressed="false">Games</button>
+            <button class="chip" type="button" aria-pressed="false">YouTube</button>
+          </div>
+        </div>
+      </div>
+      <div class="you__send" data-r>
+        <p>Feel free to share about you and why you want to learn English!</p>
+        <a class="btn btn--main" data-send data-mag href="#"><svg><use href="#i-wa"/></svg>Enviar pelo WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Habilidades -->
+  <section class="sec skills" id="habilidades" data-sec>
+    <div class="wrap">
+      <span class="kicker" data-r>Let's speak English!</span>
+      <h2 class="h2" data-r>The 4 language skills</h2>
+      <div class="toggle" data-r data-toggle>
+        <span class="toggle__thumb" data-thumb></span>
+        <button type="button" aria-pressed="true" data-k="all">Todas</button>
+        <button type="button" aria-pressed="false" data-k="productive">Productive</button>
+        <button type="button" aria-pressed="false" data-k="receptive">Receptive</button>
+      </div>
+      <div class="sk__grid">
+        <article class="sk" data-r data-kind="productive" data-tilt><span class="sk__tag">Productive</span><h3>Speaking</h3><p>Falar com segurança, do dia a dia às conversas mais longas.</p></article>
+        <article class="sk" data-r data-kind="receptive" data-tilt><span class="sk__tag">Receptive</span><h3>Listening</h3><p>Entender o inglês de verdade: sotaques, séries, músicas e podcasts.</p></article>
+        <article class="sk" data-r data-kind="productive" data-tilt><span class="sk__tag">Productive</span><h3>Writing</h3><p>Escrever mensagens, e-mails e textos com clareza.</p></article>
+        <article class="sk" data-r data-kind="receptive" data-tilt><span class="sk__tag">Receptive</span><h3>Reading</h3><p>Ler com fluidez e ampliar o vocabulário.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Como aprendemos -->
+  <section class="sec" id="aulas" data-sec>
+    <div class="wrap learn">
+      <div>
+        <h2 class="h2" data-r><span class="pill">How do we learn?</span></h2>
+        <div class="path" data-path>
+          <span class="path__line"><i data-line></i></span>
+          <div class="pstep" data-n="1" data-r><h3>Input</h3><p>Você entra em contato com o inglês: ouvindo, lendo e vendo a língua em uso.</p></div>
+          <div class="pstep" data-n="2" data-r><h3>Practice</h3><p>Hora de praticar, com atividades variadas e correção no caminho.</p></div>
+          <div class="pstep" data-n="3" data-r><h3>Communication <small style="font-size:.6em">(Output)</small></h3><p>Você usa o inglês para se comunicar de verdade.</p></div>
+        </div>
+      </div>
+      <div class="classes" data-r>
+        <img class="cut learn__cat" data-par="-60" src="img/gato-oculos-lilas.webp" alt="" width="620" height="556" loading="lazy">
+        <span class="pill">Our classes</span>
+        <ul>
+          <li>Personalized lessons</li>
+          <li>Real-life communication</li>
+          <li>Different materials and activities</li>
+          <li>Focus on your goals</li>
+        </ul>
+        <div class="notes">
+          <span class="hand">Observações</span>
+          <ul>
+            <li>Aulas de 1h (50 min de conteúdo + 10 min de feedback).</li>
+            <li>Horários combinados de acordo com a disponibilidade do aluno.</li>
+            <li>Cancelamentos com até 24h de antecedência.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Investimento -->
+  <section class="sec inv" id="investimento" data-sec>
+    <div class="wrap">
+      <h2 class="h2" data-r>Investment</h2>
+      <p class="lead" data-r>Ensino com propósito, aulas com leveza e resultados que fazem sentido.</p>
+      <div class="toggle" data-r data-plan-toggle>
+        <span class="toggle__thumb" data-thumb></span>
+        <button type="button" aria-pressed="true" data-m="mes">Pacote mensal*</button>
+        <button type="button" aria-pressed="false" data-m="aula">Aula avulsa</button>
+      </div>
+      <div class="plans">
+        <article class="plan plan--main" data-r>
+          <span class="plan__badge">Aulas 1:1</span>
+          <h3>Individual</h3>
+          <p class="plan__who">Aula só sua, no seu ritmo.</p>
+          <div class="price"><small>R$</small><strong data-price data-mes="190" data-aula="50">190</strong></div>
+          <p class="price__per" data-per data-mes="por mês · 4 aulas (1 por semana)" data-aula="por aula">por mês · 4 aulas (1 por semana)</p>
+          <ul class="plan__inc"><li>Material incluso</li><li>Aulas personalizadas</li><li>Foco em conversação, gramática e vocabulário</li><li>Acompanhamento próximo e dedicado</li></ul>
+          <a class="btn btn--main" data-wa data-plan="Individual" href="#">Quero essa</a>
+        </article>
+        <article class="plan" data-r>
+          <h3>Em dupla</h3>
+          <p class="plan__who">Aulas com 2 alunos.</p>
+          <div class="price"><small>R$</small><strong data-price data-mes="150" data-aula="40">150</strong></div>
+          <p class="price__per" data-per data-mes="por aluno, por mês · 4 aulas" data-aula="por aula, por aluno">por aluno, por mês · 4 aulas</p>
+          <ul class="plan__inc"><li>Aprendizado em parceria</li><li>Troca de experiências</li><li>Mais motivação</li></ul>
+          <a class="btn btn--soft" data-wa data-plan="Em dupla" href="#">Quero essa</a>
+        </article>
+        <article class="plan" data-r>
+          <h3>Em grupo</h3>
+          <p class="plan__who">Aulas com 3 ou mais alunos.</p>
+          <div class="price"><small>R$</small><strong data-price data-mes="130" data-aula="35">130</strong></div>
+          <p class="price__per" data-per data-mes="por aluno, por mês · 4 aulas" data-aula="por aula, por aluno">por aluno, por mês · 4 aulas</p>
+          <ul class="plan__inc"><li>Mais interação</li><li>Mais prática</li><li>Um ambiente leve pra aprender junto</li></ul>
+          <a class="btn btn--soft" data-wa data-plan="Em grupo" href="#">Quero essa</a>
+        </article>
+      </div>
+      <p class="inv__foot" data-r>*Pacotes considerando 4 aulas mensais (1 aula por semana).</p>
+    </div>
+    <img class="cut inv__cat" data-par="-50" src="img/gato-celular.webp" alt="" width="620" height="656" loading="lazy">
+  </section>
+
+  <!-- 7. Final -->
+  <section class="sec final" id="contato" data-sec>
+    <span class="doodle" style="left:14%;top:26%;width:46px" data-float><svg><use href="#d-star"/></svg></span>
+    <span class="doodle" style="right:15%;top:30%;width:48px" data-float><svg><use href="#d-heart"/></svg></span>
+    <span class="doodle" style="right:24%;top:20%;width:22px" data-float><svg><use href="#d-star"/></svg></span>
+    <div class="wrap">
+      <p class="final__q" data-r>Vamos aprender inglês de forma leve, efetiva e com propósito?</p>
+      <div class="hero__box" data-r>
+        <h2 class="h1">Let's learn, grow and achieve together!</h2>
+      </div>
+      <div class="hero__cta" data-r>
+        <a class="btn btn--main" data-wa data-mag href="#"><svg><use href="#i-wa"/></svg>Falar no WhatsApp</a>
+      </div>
+    </div>
+    <img class="cut final__cat" data-cat-final src="img/gato-feliz.webp" alt="" width="620" height="876" loading="lazy">
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__in"><b>See you later!</b><span>Geovanna · Aulas de inglês</span><a href="https://www.linkedin.com/in/geovanna-d-01a101222/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;font-weight:600"><svg style="width:18px;height:18px"><use href="#i-in"/></svg>LinkedIn</a></div>
+</footer>
+
+<a class="wa" data-wa href="#" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+/* ===== Configuração: troque aqui ===== */
+const CONFIG = {
+  whatsapp: '5561993386100',   // só números, com DDI e DDD. Ex.: '5511999999999'. Vazio = o WhatsApp abre para escolher o contato.
+  mensagem: "Hello! Vi o site e quero saber mais sobre as aulas de inglês."
+};
+
+(function(){
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const waLink = text => 'https://wa.me/' + (CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(text);
+  const openWa = text => window.open(waLink(text), '_blank', 'noopener');
+
+  // botões de contato (o do plano leva o nome do plano e a modalidade escolhida)
+  let mode = 'mes';
+  $$('[data-wa]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const plan = a.dataset.plan;
+    openWa(plan ? `Hello! Tenho interesse nas aulas ${plan.toLowerCase()} (${mode === 'mes' ? 'pacote mensal' : 'aula avulsa'}).` : CONFIG.mensagem);
+  }));
+
+  // questionário "About you"
+  $$('.chips').forEach(g => g.addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    const on = c.getAttribute('aria-pressed') !== 'true';
+    if (g.hasAttribute('data-single')) $$('.chip', g).forEach(x => x.setAttribute('aria-pressed', 'false'));
+    c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (window.gsap) gsap.fromTo(c, { scale: .9 }, { scale: 1, duration: .5, ease: 'back.out(3)' });
+  }));
+  $('[data-send]').addEventListener('click', e => {
+    e.preventDefault();
+    const pick = q => $$(`[data-q="${q}"] .chip[aria-pressed="true"]`).map(c => c.textContent.trim());
+    const hob = $('[data-q="hobbies"]').value.trim();
+    const lines = ['Hello! Quero aprender inglês. Um pouco sobre mim:'];
+    if (pick('nivel').length) lines.push('• Meu nível: ' + pick('nivel')[0]);
+    if (pick('objetivos').length) lines.push('• Objetivos: ' + pick('objetivos').join(', '));
+    if (hob) lines.push('• Hobbies: ' + hob);
+    if (pick('conteudos').length) lines.push('• Curto: ' + pick('conteudos').join(', '));
+    openWa(lines.join('\n'));
+  });
+
+  // alternadores (habilidades e preços)
+  const moveThumb = (wrap, btn) => { const t = $('[data-thumb]', wrap); t.style.width = btn.offsetWidth + 'px'; t.style.transform = `translateX(${btn.offsetLeft - 6}px)`; };
+  $$('[data-toggle],[data-plan-toggle]').forEach(w => {
+    const first = $('button[aria-pressed="true"]', w);
+    requestAnimationFrame(() => moveThumb(w, first));
+    addEventListener('resize', () => moveThumb(w, $('button[aria-pressed="true"]', w)));
+    w.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      $$('button', w).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      moveThumb(w, b);
+      if (w.hasAttribute('data-toggle')) {
+        const k = b.dataset.k;
+        $$('.sk').forEach(s => { s.classList.toggle('is-lit', k !== 'all' && s.dataset.kind === k); s.classList.toggle('is-dim', k !== 'all' && s.dataset.kind !== k); });
+      } else {
+        mode = b.dataset.m;
+        $$('[data-price]').forEach(p => {
+          const to = +p.dataset[mode], o = { v: +p.textContent };
+          if (window.gsap) gsap.to(o, { v: to, duration: .9, ease: 'power3.out', onUpdate: () => p.textContent = Math.round(o.v) });
+          else p.textContent = to;
+        });
+        $$('[data-per]').forEach(p => p.textContent = p.dataset[mode]);
+      }
+    });
+  });
+
+  // menu ativo e topo
+  const top = $('[data-top]');
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && $$('[data-nav]').forEach(a => a.classList.toggle('is-on', a.dataset.nav === e.target.id))), { rootMargin: '-45% 0px -50% 0px' });
+  $$('[data-sec]').forEach(s => io.observe(s));
+
+  const motion = window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!motion) { addEventListener('scroll', () => top.classList.toggle('is-solid', scrollY > 30), { passive: true }); return; }
+
+  gsap.registerPlugin(ScrollTrigger);
+  const lenis = new Lenis({ lerp: .085, smoothWheel: true });
+  window.lenis = lenis;
+  let vel = 0;
+  lenis.on('scroll', e => { ScrollTrigger.update(); top.classList.toggle('is-solid', e.scroll > 30); vel = e.velocity; });
+  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const h = a.getAttribute('href'); if (h.length < 2) return;
+    const t = $(h); if (!t) return; e.preventDefault(); lenis.scrollTo(t, { duration: 1.5 });
+  }));
+
+  // título do topo palavra por palavra
+  const h1 = $('[data-split]');
+  h1.innerHTML = h1.textContent.trim().split(' ').map(w => `<span class="w"><span>${w}</span></span>`).join(' ');
+  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  tl.from('.top', { y: -40, opacity: 0, duration: 1 }, .1)
+    .from('.hero__hello', { y: 30, opacity: 0, duration: 1 }, .2)
+    .from('[data-box]', { scaleX: .6, scaleY: .4, opacity: 0, duration: 1.2, ease: 'elastic.out(1,.7)' }, .3)
+    .from('[data-split] .w>span', { yPercent: 115, rotate: 6, duration: 1.2, stagger: .09 }, .45)
+    .from('.hero [data-in]:not(.hero__hello)', { y: 26, opacity: 0, duration: 1, stagger: .1 }, .8)
+    .from('[data-cat-hero]', { yPercent: 70, duration: 1.6, ease: 'back.out(1.3)' }, .6)
+    .from('.hero .doodle', { scale: 0, rotate: -90, duration: 1, stagger: .07, ease: 'back.out(2.4)' }, 1);
+
+  // doodles flutuando
+  $$('[data-float]').forEach((d, i) => gsap.to(d, { y: 'random(-16,16)', x: 'random(-10,10)', rotate: 'random(-18,18)', duration: 'random(2.6,4)', repeat: -1, yoyo: true, ease: 'sine.inOut', delay: i * .2 }));
+
+  // gato do topo afunda e respira
+  gsap.to('[data-cat-hero]', { rotate: 2.5, transformOrigin: '50% 100%', duration: 2.4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  gsap.to('[data-cat-hero]', { yPercent: 40, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero .wrap', { y: -80, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  // faixa: corre sozinha e acelera com a rolagem
+  const band = $('[data-band]'); let bx = 0;
+  gsap.ticker.add(() => {
+    const half = band.scrollWidth / 2;
+    bx -= .6 + Math.min(Math.abs(vel) * .35, 14);
+    if (-bx >= half) bx += half;
+    band.style.transform = `translate3d(${bx}px,0,0)`;
+    vel *= .92;
+  });
+
+  // revelações
+  $$('[data-sec]:not(.hero)').forEach(sec => {
+    gsap.from($$('[data-r]', sec), { y: 50, opacity: 0, duration: 1.1, ease: 'power4.out', stagger: .07, scrollTrigger: { trigger: sec, start: 'top 75%' } });
+  });
+  gsap.from('.list b', { scale: 0, rotate: -40, duration: .8, ease: 'back.out(3)', stagger: .1, scrollTrigger: { trigger: '.list', start: 'top 75%' } });
+
+  // balão "My goal" balança de leve
+  gsap.to('[data-wobble]', { rotate: -2, duration: 2.8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+
+  // gatos com paralaxe
+  $$('[data-par]').forEach(c => gsap.fromTo(c, { y: -(+c.dataset.par) / 2 }, { y: +c.dataset.par, rotate: '+=6', ease: 'none',
+    scrollTrigger: { trigger: c.closest('.sec'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+  gsap.from('[data-cat-final]', { yPercent: 80, ease: 'back.out(1.4)', duration: 1.4, scrollTrigger: { trigger: '.final', start: 'top 55%' } });
+
+  // caminho Input → Practice → Output desenhado pela rolagem
+  gsap.to('[data-line]', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '[data-path]', start: 'top 70%', end: 'bottom 55%', scrub: true } });
+  $$('.pstep').forEach(s => ScrollTrigger.create({ trigger: s, start: 'top 62%', onEnter: () => s.classList.add('is-on'), onLeaveBack: () => s.classList.remove('is-on') }));
+
+  // inclinação nos cartões das habilidades e botões magnéticos
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    $$('[data-tilt]').forEach(c => {
+      c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); gsap.to(c, { rotateY: ((e.clientX - r.left) / r.width - .5) * 10, rotateX: (.5 - (e.clientY - r.top) / r.height) * 10, transformPerspective: 900, duration: .5 }); });
+      c.addEventListener('pointerleave', () => gsap.to(c, { rotateX: 0, rotateY: 0, duration: .9, ease: 'elastic.out(1,.5)' }));
+    });
+    $$('[data-mag]').forEach(b => {
+      b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .25, y: (e.clientY - r.top - r.height / 2) * .35, duration: .4 }); });
+      b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: .8, ease: 'elastic.out(1,.4)' }));
+    });
+  }
+})();
+</script>
+</body>
+</html>
